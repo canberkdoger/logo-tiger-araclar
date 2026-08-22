@@ -24,11 +24,13 @@ export function buildSelectQuery(options) {
 
   // SELECT - birden fazla alan varsa her biri ayri satirda
   const selectFields = fields.length > 0 ? fields : ['*'];
+  // SQL Server: DISTINCT, TOP'tan once gelmeli -> SELECT DISTINCT TOP n ...
+  const selectPrefix = `${distinct ? 'DISTINCT ' : ''}${limit ? `TOP ${limit} ` : ''}`;
   if (selectFields.length > 1) {
     const fieldList = selectFields.map((f, i) => i === 0 ? f : `       ${f}`).join(',\n');
-    parts.push(`SELECT ${distinct ? 'DISTINCT ' : ''}${fieldList}`);
+    parts.push(`SELECT ${selectPrefix}${fieldList}`);
   } else {
-    parts.push(`SELECT ${distinct ? 'DISTINCT ' : ''}${selectFields.join(', ')}`);
+    parts.push(`SELECT ${selectPrefix}${selectFields.join(', ')}`);
   }
 
   // FROM (alias varsa ekle)
@@ -71,11 +73,6 @@ export function buildSelectQuery(options) {
     parts.push(`ORDER BY ${orderClauses.join(', ')}`);
   }
 
-  // LIMIT (TOP for SQL Server)
-  if (limit) {
-    // SQL Server'da TOP kullanilir
-    parts[0] = parts[0].replace('SELECT', `SELECT TOP ${limit}`);
-  }
 
   return parts.join('\n');
 }
@@ -119,11 +116,11 @@ export function buildWhereClause(condition) {
       return `${field} LIKE ${formatValue(`%${value}`)}`;
 
     case 'in':
-      const values = value.split(',').map(v => formatValue(v.trim()));
+      const values = String(value).split(',').map(v => formatValue(v.trim()));
       return `${field} IN (${values.join(', ')})`;
 
     case 'notIn':
-      const notValues = value.split(',').map(v => formatValue(v.trim()));
+      const notValues = String(value).split(',').map(v => formatValue(v.trim()));
       return `${field} NOT IN (${notValues.join(', ')})`;
 
     case 'between':

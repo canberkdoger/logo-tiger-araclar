@@ -113,30 +113,43 @@ export function padPeriodNo(periodNo) {
   return num.padStart(2, '0').slice(0, 2);
 }
 
+/** localStorage anahtari */
+export const SETTINGS_STORAGE_KEY = 'logoSqlSettings';
+
+/** Ayni sekmede ayar degisikligini duyuran event adi */
+export const SETTINGS_CHANGE_EVENT = 'logoSqlSettingsChange';
+
+/** Varsayilan ayarlar (referans stabil tutulur, hydration icin onemli) */
+export const DEFAULT_SETTINGS = Object.freeze({ firmNo: '001', periodNo: '01' });
+
 /**
  * localStorage'dan ayarlari yukler
- * @returns {Object} Ayarlar
+ * @returns {{firmNo: string, periodNo: string}} Ayarlar
  */
 export function loadSettings() {
   if (typeof window === 'undefined') {
-    return { firmNo: '001', periodNo: '01' };
+    return DEFAULT_SETTINGS;
   }
 
   try {
-    const saved = localStorage.getItem('logoSqlSettings');
+    const saved = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (saved) {
-      return JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      return {
+        firmNo: parsed.firmNo || DEFAULT_SETTINGS.firmNo,
+        periodNo: parsed.periodNo || DEFAULT_SETTINGS.periodNo,
+      };
     }
   } catch (error) {
     console.error('Ayarlar yuklenemedi:', error);
   }
 
-  return { firmNo: '001', periodNo: '01' };
+  return DEFAULT_SETTINGS;
 }
 
 /**
- * Ayarlari localStorage'a kaydeder
- * @param {Object} settings - Ayarlar
+ * Ayarlari localStorage'a kaydeder ve useSettings() abonelerini bilgilendirir
+ * @param {{firmNo: string, periodNo: string}} settings - Ayarlar
  */
 export function saveSettings(settings) {
   if (typeof window === 'undefined') {
@@ -144,7 +157,8 @@ export function saveSettings(settings) {
   }
 
   try {
-    localStorage.setItem('logoSqlSettings', JSON.stringify(settings));
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    window.dispatchEvent(new Event(SETTINGS_CHANGE_EVENT));
   } catch (error) {
     console.error('Ayarlar kaydedilemedi:', error);
   }

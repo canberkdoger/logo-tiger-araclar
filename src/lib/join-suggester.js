@@ -1,7 +1,25 @@
 /**
  * Logo Tiger SQL Helper - Join Suggester
- * Tablolar arasi iliski onerisi
+ * Tablolar arasi iliski onerisi.
+ * relatedTables string veya obje olabilir; tablo adlari kisaltilmis
+ * (ornek: "CLCARD" -> LG_XXX_CLCARD) yazilmis olabilir.
  */
+
+import { normalizeRelation, normalizeTableName } from './relationship-graph.js';
+
+/**
+ * Iliskideki tablo adinin verilen tabloyu isaret edip etmedigini kontrol eder
+ * @param {string} relTableName - relatedTables icindeki ad (kisaltilmis olabilir)
+ * @param {string} tableName - Karsilastirilacak gercek tablo adi
+ * @returns {boolean}
+ */
+export function relationMatchesTable(relTableName, tableName) {
+  if (!relTableName || !tableName) return false;
+  if (relTableName === tableName) return true;
+  const a = normalizeTableName(relTableName);
+  const b = normalizeTableName(tableName);
+  return a === b || a.endsWith(b) || b.endsWith(a);
+}
 
 /**
  * Iki tablo arasindaki olasi JOIN'leri onerir
@@ -16,33 +34,33 @@ export function suggestJoins(sourceTable, targetTable) {
     return suggestions;
   }
 
-  // Kaynak tablonun relatedTables'inda hedef tabloyu ara
-  for (const rel of sourceTable.relatedTables) {
-    if (rel.table === targetTable.tableName) {
+  // Kaynak tablonun relatedTables'inda hedef tabloyu ara (dogrudan iliski)
+  for (const raw of sourceTable.relatedTables) {
+    const rel = normalizeRelation(raw);
+    if (relationMatchesTable(rel.table, targetTable.tableName)) {
       suggestions.push({
         sourceTable: sourceTable.tableName,
         sourceField: rel.field,
         targetTable: targetTable.tableName,
         targetField: 'LOGICALREF',
         description: rel.description,
-        direction: 'forward'
+        direction: 'forward',
       });
     }
   }
 
   // Hedef tablonun relatedTables'inda kaynak tabloyu ara (ters iliski)
-  if (targetTable.relatedTables) {
-    for (const rel of targetTable.relatedTables) {
-      if (rel.table === sourceTable.tableName) {
-        suggestions.push({
-          sourceTable: sourceTable.tableName,
-          sourceField: 'LOGICALREF',
-          targetTable: targetTable.tableName,
-          targetField: rel.field,
-          description: rel.description,
-          direction: 'reverse'
-        });
-      }
+  for (const raw of targetTable.relatedTables || []) {
+    const rel = normalizeRelation(raw);
+    if (relationMatchesTable(rel.table, sourceTable.tableName)) {
+      suggestions.push({
+        sourceTable: sourceTable.tableName,
+        sourceField: 'LOGICALREF',
+        targetTable: targetTable.tableName,
+        targetField: rel.field,
+        description: rel.description,
+        direction: 'reverse',
+      });
     }
   }
 
@@ -62,16 +80,13 @@ export function findAllJoinSuggestions(mainTable, joinedTables) {
     return allSuggestions;
   }
 
-  // Ana tablo ile her eklenen tablo arasindaki iliskileri bul
   for (const joinedTable of joinedTables) {
-    const suggestions = suggestJoins(mainTable, joinedTable);
     allSuggestions.push({
       targetTable: joinedTable.tableName,
-      suggestions
+      suggestions: suggestJoins(mainTable, joinedTable),
     });
   }
 
-  // Eklenen tablolar arasindaki iliskileri de bul
   for (let i = 0; i < joinedTables.length; i++) {
     for (let j = i + 1; j < joinedTables.length; j++) {
       const suggestions = suggestJoins(joinedTables[i], joinedTables[j]);
@@ -79,7 +94,7 @@ export function findAllJoinSuggestions(mainTable, joinedTables) {
         allSuggestions.push({
           sourceTable: joinedTables[i].tableName,
           targetTable: joinedTables[j].tableName,
-          suggestions
+          suggestions,
         });
       }
     }
@@ -89,48 +104,37 @@ export function findAllJoinSuggestions(mainTable, joinedTables) {
 }
 
 /**
- * En iyi JOIN onerisini dondurur (varsa)
+ * En iyi JOIN onerisini dondurur (dogrudan iliski tercih edilir)
  * @param {Object} sourceTable - Kaynak tablo
  * @param {Object} targetTable - Hedef tablo
  * @returns {Object|null} En iyi oneri veya null
  */
 export function getBestJoinSuggestion(sourceTable, targetTable) {
   const suggestions = suggestJoins(sourceTable, targetTable);
-
   if (suggestions.length === 0) {
     return null;
   }
-
-  // Forward (dogrudan) iliskileri tercih et
-  const forwardSuggestion = suggestions.find(s => s.direction === 'forward');
-  if (forwardSuggestion) {
-    return forwardSuggestion;
-  }
-
-  // Yoksa ilk oneriyi don
-  return suggestions[0];
+  return suggestions.find((s) => s.direction === 'forward') || suggestions[0];
 }
 
 /**
- * Tablonun iliskili oldugu tum tablolari listeler
+ * Tablonun iliskili oldugu tum tablolari listeler (tekrarsiz)
  * @param {Object} table - Tablo objesi
- * @returns {Array} Iliskili tablo isimleri
+ * @returns {Array<string>} Iliskili tablo isimleri
  */
 export function getRelatedTableNames(table) {
   if (!table?.relatedTables) {
     return [];
   }
-
-  return [...new Set(table.relatedTables.map(rel => rel.table))];
+  return [...new Set(table.relatedTables.map((rel) => normalizeRelation(rel).table).filter(Boolean))];
 }
 
 /**
  * Iki tablo arasinda iliski var mi kontrol eder
  * @param {Object} table1 - Birinci tablo
  * @param {Object} table2 - Ikinci tablo
- * @returns {boolean} Iliski var mi
+ * @returns {boolean}
  */
 export function hasRelation(table1, table2) {
-  const suggestions = suggestJoins(table1, table2);
-  return suggestions.length > 0;
+  return suggestJoins(table1, table2).length > 0;
 }
