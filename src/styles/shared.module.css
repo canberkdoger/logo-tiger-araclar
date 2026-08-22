@@ -28,7 +28,7 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--spacing-lg);
-  padding: var(--spacing-md);
+  padding: 10px var(--spacing-md);
   backdrop-filter: blur(10px);
 }
 
@@ -36,8 +36,8 @@
 .pageContainer {
   display: flex;
   flex-direction: column;
-  padding: var(--spacing-md);
-  gap: var(--spacing-md);
+  padding: 12px var(--spacing-md) var(--spacing-md);
+  gap: 12px;
 }
 
 .mainContent {
@@ -74,7 +74,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--spacing-md);
+  padding: 10px var(--spacing-md);
   border-bottom: 1px solid var(--border-default);
 }
 

@@ -8,16 +8,17 @@
 
 .field {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
 }
 
 .label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 12px;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .labelText {
@@ -31,8 +32,8 @@
 }
 
 .input {
-  width: 80px;
-  padding: 8px 12px;
+  width: 64px;
+  padding: 6px 10px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
@@ -59,11 +60,14 @@
 }
 
 @media (max-width: 480px) {
+  /* Iki alan yan yana sigiyor; alt alta dizip dikey yer kaplamasin */
   .container {
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-md);
   }
 
-  .input {
-    width: 100%;
+  /* Dar ekranda XXX/XX rozetleri gizlenir, iki alan tek satira sigar */
+  .placeholder {
+    display: none;
   }
 }

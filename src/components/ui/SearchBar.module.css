@@ -18,7 +18,7 @@
 .searchInput {
   composes: formControl from '../../styles/shared.module.css';
   width: 100%;
-  padding: 12px 40px 12px 44px;
+  padding: 10px 40px 10px 44px;
   border-radius: var(--radius-md);
   font-size: 14px;
 }
