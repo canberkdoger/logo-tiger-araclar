@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
   display: flex;
   gap: var(--spacing-md);
@@ -23,11 +25,8 @@
 }
 
 .placeholder {
-  padding: 2px 6px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-sm);
+  composes: pill from '../../styles/shared.module.css';
   font-family: var(--font-mono);
-  font-size: 11px;
   color: var(--sql-keyword);
 }
 
@@ -47,7 +46,7 @@
 .input:focus {
   outline: none;
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+  box-shadow: 0 0 0 3px var(--accent-tint-15);
 }
 
 .inputError {

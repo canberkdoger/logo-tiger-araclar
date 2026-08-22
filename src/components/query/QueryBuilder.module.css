@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
   display: flex;
   flex-direction: column;
@@ -5,13 +7,11 @@
 }
 
 .tableInfo {
+  composes: glassPanel from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
   padding: var(--spacing-md);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
 }
 
 .tableName {
@@ -29,7 +29,7 @@
 
 .joinCount {
   padding: 4px 10px;
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--accent-tint-15);
   color: var(--accent-primary);
   border-radius: var(--radius-sm);
   font-size: 12px;
@@ -43,21 +43,13 @@
 }
 
 .fieldsSection {
+  composes: glassPanelClipped from '../../styles/shared.module.css';
   display: flex;
   flex-direction: column;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
 }
 
 .sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-md);
-  border-bottom: 1px solid var(--border-default);
-  background: var(--bg-secondary);
+  composes: sectionHeader from '../../styles/shared.module.css';
 }
 
 .sectionHeader h4 {
@@ -91,47 +83,14 @@
 }
 
 .fieldSearch {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px var(--spacing-md);
+  composes: inlineSearch from '../../styles/shared.module.css';
   background: var(--bg-tertiary);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.fieldSearch i {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.fieldSearch input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: var(--text-primary);
-  font-size: 13px;
-}
-
-.fieldSearch input:focus {
-  outline: none;
-}
-
-.fieldSearch input::placeholder {
-  color: var(--text-muted);
 }
 
 .clearSearch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  composes: iconButton from '../../styles/shared.module.css';
   width: 20px;
   height: 20px;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
 }
 
 .clearSearch:hover {
@@ -140,31 +99,18 @@
 }
 
 .noFieldsFound {
-  padding: 20px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
+  composes: noResults from '../../styles/shared.module.css';
 }
 
 .selectAllButton {
+  composes: secondaryButton from '../../styles/shared.module.css';
   padding: 4px 10px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
   font-size: 11px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.selectAllButton:hover {
-  background: var(--bg-card-hover);
-  color: var(--text-primary);
 }
 
 .fieldsList {
+  composes: thinScrollbar from '../../styles/shared.module.css';
   max-height: 300px;
-  overflow-y: auto;
   padding: var(--spacing-sm);
 }
 
@@ -208,11 +154,7 @@
 }
 
 .fieldType {
-  font-size: 11px;
-  color: var(--text-muted);
-  padding: 2px 6px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-sm);
+  composes: countPill from '../../styles/shared.module.css';
   flex-shrink: 0;
 }
 
@@ -232,7 +174,7 @@
 .fieldValueItem {
   font-size: 10px;
   color: var(--accent-primary);
-  background: rgba(231, 76, 60, 0.1);
+  background: var(--accent-tint-10);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
   white-space: nowrap;
@@ -281,11 +223,7 @@
 }
 
 .tableGroupCount {
-  font-size: 11px;
-  color: var(--text-muted);
-  padding: 2px 6px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-sm);
+  composes: countPill from '../../styles/shared.module.css';
 }
 
 .tableGroupFields {
@@ -302,39 +240,20 @@
 
 /* Secili Sutunlar Yonetimi */
 .selectedFieldsSection {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  composes: glassPanelClipped from '../../styles/shared.module.css';
 }
 
 .clearAllButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.clearAllButton:hover {
-  background: rgba(231, 76, 60, 0.15);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+  composes: removeButtonOutlined from '../../styles/shared.module.css';
 }
 
 .selectedFieldsList {
+  composes: thinScrollbar from '../../styles/shared.module.css';
   padding: var(--spacing-sm);
   display: flex;
   flex-direction: column;
   gap: 6px;
   max-height: 250px;
-  overflow-y: auto;
 }
 
 .selectedFieldRow {
@@ -359,17 +278,10 @@
 }
 
 .orderButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  composes: iconButton from '../../styles/shared.module.css';
   width: 20px;
   height: 16px;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
   border-radius: 2px;
-  transition: all var(--transition-fast);
 }
 
 .orderButton:hover:not(:disabled) {
@@ -450,7 +362,7 @@
 .aliasButton:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
-  background: rgba(231, 76, 60, 0.05);
+  background: var(--accent-tint-05);
 }
 
 .aliasButton i {
@@ -458,48 +370,17 @@
 }
 
 .removeFieldButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
-}
-
-.removeFieldButton:hover {
-  background: rgba(231, 76, 60, 0.15);
-  color: var(--accent-primary);
+  composes: removeButton from '../../styles/shared.module.css';
 }
 
 .orderBySection {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  composes: glassPanelClipped from '../../styles/shared.module.css';
 }
 
 .addButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: var(--accent-primary);
-  border: none;
-  border-radius: var(--radius-sm);
-  color: white;
+  composes: addIconButton from '../../styles/shared.module.css';
   font-size: 12px;
-  cursor: pointer;
   transition: background var(--transition-fast);
-}
-
-.addButton:hover {
-  background: var(--accent-hover);
 }
 
 .orderByList {
@@ -554,19 +435,17 @@
 }
 
 .orderByRow button:hover {
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--accent-tint-15);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
 }
 
 .optionsSection {
+  composes: glassPanel from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   gap: var(--spacing-lg);
   padding: var(--spacing-md);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
 }
 
 .option {
@@ -614,90 +493,12 @@
 }
 
 .copiedToast {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  background: var(--accent-secondary);
-  border-radius: var(--radius-md);
-  color: white;
-  font-size: 14px;
-  font-weight: 500;
-  animation: fadeInOut 2s ease;
-  z-index: 10;
-}
-
-@keyframes fadeInOut {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
-  15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  composes: copiedToast from '../../styles/shared.module.css';
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  composes: emptyStateLg from '../../styles/shared.module.css';
   min-height: 300px;
-  padding: var(--spacing-xl);
-  text-align: center;
-  color: var(--text-muted);
-}
-
-.empty i {
-  font-size: 64px;
-  margin-bottom: var(--spacing-lg);
-  opacity: 0.2;
-}
-
-.empty h3 {
-  margin: 0 0 var(--spacing-sm);
-  color: var(--text-secondary);
-}
-
-.empty p {
-  margin: 0;
-  font-size: 14px;
-}
-
-/* Scrollbar */
-.fieldsList::-webkit-scrollbar {
-  width: 6px;
-}
-
-.fieldsList::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.fieldsList::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 3px;
-}
-
-.fieldsList::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
-}
-
-.selectedFieldsList::-webkit-scrollbar {
-  width: 6px;
-}
-
-.selectedFieldsList::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.selectedFieldsList::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 3px;
-}
-
-.selectedFieldsList::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
 }
 
 @media (max-width: 1024px) {

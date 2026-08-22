@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
   padding: var(--spacing-md);
 }
@@ -9,9 +11,7 @@
 }
 
 .indexCard {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  composes: tertiaryCard from '../../styles/shared.module.css';
   padding: var(--spacing-md);
   transition: all var(--transition-fast);
 }
@@ -43,7 +43,7 @@
 }
 
 .primary {
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--accent-tint-15);
   color: var(--accent-primary);
 }
 
@@ -53,8 +53,8 @@
 }
 
 .index {
-  background: rgba(52, 152, 219, 0.15);
-  color: #3498db;
+  background: var(--info-blue-tint-15);
+  color: var(--info-blue);
 }
 
 .indexNo {
@@ -85,17 +85,5 @@
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xl);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.empty i {
-  font-size: 48px;
-  margin-bottom: var(--spacing-md);
-  opacity: 0.3;
+  composes: emptyStateMd from '../../styles/shared.module.css';
 }

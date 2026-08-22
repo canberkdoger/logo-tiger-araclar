@@ -1,31 +1,15 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  composes: glassPanelClipped from '../../styles/shared.module.css';
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-md);
-  border-bottom: 1px solid var(--border-default);
-  background: var(--bg-secondary);
+  composes: sectionHeader from '../../styles/shared.module.css';
 }
 
 .title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.title i {
-  color: var(--accent-primary);
+  composes: sectionTitle from '../../styles/shared.module.css';
 }
 
 .actions {
@@ -34,22 +18,15 @@
 }
 
 .actionButton {
+  composes: secondaryButton from '../../styles/shared.module.css';
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
   font-size: 12px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .actionButton:hover {
-  background: var(--bg-card-hover);
-  color: var(--text-primary);
   border-color: var(--border-hover);
 }
 
@@ -58,8 +35,8 @@
 }
 
 .codeBlock {
+  composes: thinScrollbarX from '../../styles/shared.module.css';
   padding: var(--spacing-md);
-  overflow-x: auto;
   background: var(--bg-primary);
 }
 
@@ -99,13 +76,7 @@
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xl);
-  color: var(--text-muted);
-  text-align: center;
+  composes: emptyState from '../../styles/shared.module.css';
 }
 
 .empty i {
@@ -117,24 +88,6 @@
 .empty p {
   margin: 0;
   font-size: 14px;
-}
-
-/* Scrollbar */
-.codeBlock::-webkit-scrollbar {
-  height: 6px;
-}
-
-.codeBlock::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.codeBlock::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 3px;
-}
-
-.codeBlock::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
 }
 
 @media (max-width: 640px) {

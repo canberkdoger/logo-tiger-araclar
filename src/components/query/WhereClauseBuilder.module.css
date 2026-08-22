@@ -1,31 +1,15 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  composes: glassPanelClipped from '../../styles/shared.module.css';
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-md);
-  border-bottom: 1px solid var(--border-default);
-  background: var(--bg-secondary);
+  composes: sectionHeader from '../../styles/shared.module.css';
 }
 
 .title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.title i {
-  color: var(--accent-primary);
+  composes: sectionTitle from '../../styles/shared.module.css';
 }
 
 .addButton {
@@ -122,24 +106,13 @@
   gap: 4px;
 }
 
-.tableSelect,
-.fieldSelect,
-.operatorSelect {
-  padding: 8px 12px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-size: 13px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
 .tableSelect {
+  composes: selectSm from '../../styles/shared.module.css';
   min-width: 100px;
 }
 
 .fieldSelect {
+  composes: selectSm from '../../styles/shared.module.css';
   min-width: 130px;
 }
 
@@ -149,14 +122,8 @@
 }
 
 .operatorSelect {
+  composes: selectSm from '../../styles/shared.module.css';
   min-width: 140px;
-}
-
-.tableSelect:focus,
-.fieldSelect:focus,
-.operatorSelect:focus {
-  outline: none;
-  border-color: var(--accent-primary);
 }
 
 .tableSelect option,
@@ -167,42 +134,15 @@
 }
 
 .valueInput {
+  composes: inputSm from '../../styles/shared.module.css';
   flex: 1;
   min-width: 120px;
-  padding: 8px 12px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-size: 13px;
-  transition: all var(--transition-fast);
-}
-
-.valueInput::placeholder {
-  color: var(--text-muted);
-}
-
-.valueInput:focus {
-  outline: none;
-  border-color: var(--accent-primary);
 }
 
 .valueSelect {
+  composes: selectSm from '../../styles/shared.module.css';
   flex: 1;
   min-width: 180px;
-  padding: 8px 12px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-size: 13px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.valueSelect:focus {
-  outline: none;
-  border-color: var(--accent-primary);
 }
 
 .valueSelect option {
@@ -211,23 +151,9 @@
 }
 
 .removeButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  composes: removeButtonOutlined from '../../styles/shared.module.css';
   width: 32px;
   height: 32px;
-  background: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.removeButton:hover {
-  background: rgba(231, 76, 60, 0.15);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
 }
 
 @media (max-width: 768px) {

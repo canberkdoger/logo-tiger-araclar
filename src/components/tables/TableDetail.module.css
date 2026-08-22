@@ -1,11 +1,10 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
+  composes: glassPanelClipped from '../../styles/shared.module.css';
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
 }
 
 .header {
@@ -36,18 +35,12 @@
 }
 
 .copyButton {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
+  composes: secondaryButton from '../../styles/shared.module.css';
   color: var(--text-muted);
   padding: 6px 10px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .copyButton:hover {
-  background: var(--bg-card-hover);
-  color: var(--text-primary);
   border-color: var(--border-hover);
 }
 
@@ -119,18 +112,16 @@
 }
 
 .tabCount {
-  padding: 2px 6px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-sm);
-  font-size: 11px;
+  composes: pill from '../../styles/shared.module.css';
 }
 
 .tab.active .tabCount {
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--accent-tint-15);
   color: var(--accent-primary);
 }
 
 .content {
+  composes: thinScrollbar from '../../styles/shared.module.css';
   flex: 1;
   overflow: auto;
 }
@@ -142,32 +133,7 @@
 }
 
 .fieldSearch {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.fieldSearch i {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.fieldSearch input {
-  flex: 1;
-  background: none;
-  border: none;
-  color: var(--text-primary);
-  font-size: 13px;
-}
-
-.fieldSearch input::placeholder {
-  color: var(--text-muted);
-}
-
-.fieldSearch input:focus {
-  outline: none;
+  composes: inlineSearch from '../../styles/shared.module.css';
 }
 
 .queriesTab {
@@ -183,20 +149,8 @@
 }
 
 .emptyQueries {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  composes: emptyStateMd from '../../styles/shared.module.css';
   height: 100%;
-  padding: var(--spacing-xl);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.emptyQueries i {
-  font-size: 48px;
-  margin-bottom: var(--spacing-md);
-  opacity: 0.3;
 }
 
 .emptyQueries p {
@@ -205,9 +159,7 @@
 }
 
 .queryCard {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  composes: tertiaryCard from '../../styles/shared.module.css';
   padding: var(--spacing-md);
 }
 
@@ -247,30 +199,8 @@
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  composes: emptyStateLg from '../../styles/shared.module.css';
   height: 100%;
-  padding: var(--spacing-xl);
-  text-align: center;
-  color: var(--text-muted);
-}
-
-.empty i {
-  font-size: 64px;
-  margin-bottom: var(--spacing-lg);
-  opacity: 0.2;
-}
-
-.empty h3 {
-  margin: 0 0 var(--spacing-sm);
-  color: var(--text-secondary);
-}
-
-.empty p {
-  margin: 0;
-  font-size: 14px;
 }
 
 /* Responsive */
@@ -291,22 +221,4 @@
   .empty i {
     font-size: 48px;
   }
-}
-
-/* Scrollbar */
-.content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.content::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.content::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 3px;
-}
-
-.content::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
 }

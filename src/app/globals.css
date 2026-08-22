@@ -63,6 +63,19 @@
 
   /* Font */
   --font-mono: 'SF Mono', 'Fira Code', 'Monaco', monospace;
+  /* REST rehberi bilesenlerinde kullanilan alternatif mono yigin */
+  --font-mono-alt: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+
+  /* Vurgu tonlari (secili / hover arka planlari, tema bagimsiz) */
+  --accent-tint-05: rgba(231, 76, 60, 0.05);
+  --accent-tint-10: rgba(231, 76, 60, 0.1);
+  --accent-tint-15: rgba(231, 76, 60, 0.15);
+
+  /* Bilgi mavisi (iliski / index gosterimleri) */
+  --info-blue: #3498db;
+  --info-blue-tint-10: rgba(52, 152, 219, 0.1);
+  --info-blue-tint-15: rgba(52, 152, 219, 0.15);
+  --info-blue-tint-20: rgba(52, 152, 219, 0.2);
 }
 
 /* Karanlık Mod */

@@ -1,21 +1,12 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
-  display: flex;
-  flex-direction: column;
+  composes: pageContainer from '../../styles/shared.module.css';
   min-height: calc(100vh - 60px);
-  padding: var(--spacing-md);
-  gap: var(--spacing-md);
 }
 
 .topBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-md);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
+  composes: topBar from '../../styles/shared.module.css';
   flex-wrap: wrap;
 }
 
@@ -26,37 +17,21 @@
   flex-wrap: wrap;
 }
 
-.categorySelect,
-.tableSelect {
-  padding: 10px 16px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 14px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
+.categorySelect {
+  composes: selectMd from '../../styles/shared.module.css';
+  min-width: 160px;
 }
 
-.categorySelect:focus,
-.tableSelect:focus {
-  outline: none;
-  border-color: var(--accent-primary);
+.tableSelect {
+  composes: selectMd from '../../styles/shared.module.css';
+  min-width: 280px;
+  flex: 1;
 }
 
 .categorySelect option,
 .tableSelect option {
   background: var(--bg-secondary);
   color: var(--text-primary);
-}
-
-.categorySelect {
-  min-width: 160px;
-}
-
-.tableSelect {
-  min-width: 280px;
-  flex: 1;
 }
 
 /* Tablo Autocomplete */
@@ -67,23 +42,11 @@
 }
 
 .tableSearchInput {
+  composes: formControl from '../../styles/shared.module.css';
   width: 100%;
   padding: 10px 40px 10px 16px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  color: var(--text-primary);
   font-size: 14px;
-  transition: all var(--transition-fast);
-}
-
-.tableSearchInput::placeholder {
-  color: var(--text-muted);
-}
-
-.tableSearchInput:focus {
-  outline: none;
-  border-color: var(--accent-primary);
 }
 
 .clearTableButton {
@@ -141,7 +104,7 @@
 }
 
 .tableOption.selected {
-  background: rgba(231, 76, 60, 0.1);
+  background: var(--accent-tint-10);
 }
 
 .tableName {
@@ -156,10 +119,8 @@
 }
 
 .noResults {
+  composes: noResults from '../../styles/shared.module.css';
   padding: 16px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
 }
 
 .builderContainer {
@@ -167,18 +128,7 @@
 }
 
 .loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - 60px);
-  gap: var(--spacing-md);
-  color: var(--text-muted);
-}
-
-.loading i {
-  font-size: 32px;
-  color: var(--accent-primary);
+  composes: loading from '../../styles/shared.module.css';
 }
 
 @media (max-width: 1024px) {

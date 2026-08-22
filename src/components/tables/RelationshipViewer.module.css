@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
   padding: var(--spacing-md);
 }
@@ -9,13 +11,11 @@
 }
 
 .relationCard {
+  composes: tertiaryCard from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--spacing-md);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -67,8 +67,8 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: rgba(52, 152, 219, 0.1);
-  border: 1px solid rgba(52, 152, 219, 0.2);
+  background: var(--info-blue-tint-10);
+  border: 1px solid var(--info-blue-tint-20);
   border-radius: var(--radius-sm);
   font-size: 11px;
   margin-left: auto;
@@ -76,7 +76,7 @@
 }
 
 .fieldConnection i {
-  color: #3498db;
+  color: var(--info-blue);
   font-size: 9px;
 }
 
@@ -88,7 +88,7 @@
 
 .targetField {
   font-family: var(--font-mono);
-  color: #3498db;
+  color: var(--info-blue);
 }
 
 .relationCard > i:last-child {
@@ -104,17 +104,5 @@
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xl);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.empty i {
-  font-size: 48px;
-  margin-bottom: var(--spacing-md);
-  opacity: 0.3;
+  composes: emptyStateMd from '../../styles/shared.module.css';
 }

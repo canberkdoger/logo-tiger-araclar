@@ -1,19 +1,14 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
+  composes: glassPanelClipped from '../../styles/shared.module.css';
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-md);
-  border-bottom: 1px solid var(--border-default);
+  composes: panelHeader from '../../styles/shared.module.css';
 }
 
 .title {
@@ -33,8 +28,8 @@
 }
 
 .list {
+  composes: thinScrollbar from '../../styles/shared.module.css';
   flex: 1;
-  overflow-y: auto;
   padding: var(--spacing-sm);
 }
 
@@ -43,20 +38,15 @@
 }
 
 .categoryHeader {
+  composes: listButton from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
   padding: 10px 12px;
-  background: transparent;
-  border: none;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .categoryHeader:hover {
@@ -92,18 +82,13 @@
 }
 
 .tableItem {
+  composes: listButton from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
   padding: 8px 12px;
   margin: 2px 0;
-  background: transparent;
-  border: none;
   border-radius: var(--radius-sm);
-  text-align: left;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .tableItem:hover {
@@ -111,7 +96,7 @@
 }
 
 .tableItem.selected {
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--accent-tint-15);
   border-left: 2px solid var(--accent-primary);
 }
 
@@ -143,24 +128,6 @@
 
 .tableType i {
   opacity: 0.7;
-}
-
-/* Scrollbar */
-.list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.list::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 3px;
-}
-
-.list::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
 }
 
 /* Responsive */

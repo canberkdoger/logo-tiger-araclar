@@ -1,22 +1,13 @@
+/* Ortak temel siniflar: ../styles/shared.module.css (composes) */
+
 .container {
-  display: flex;
-  flex-direction: column;
+  composes: pageContainer from '../styles/shared.module.css';
   height: calc(100vh - 60px);
-  padding: var(--spacing-md);
-  gap: var(--spacing-md);
   overflow: hidden;
 }
 
 .topBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-md);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
+  composes: topBar from '../styles/shared.module.css';
   flex-shrink: 0;
 }
 
@@ -28,20 +19,8 @@
 }
 
 .categorySelect {
-  padding: 10px 16px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 14px;
-  cursor: pointer;
-  transition: all var(--transition-fast);
+  composes: selectMd from '../styles/shared.module.css';
   min-width: 180px;
-}
-
-.categorySelect:focus {
-  outline: none;
-  border-color: var(--accent-primary);
 }
 
 .categorySelect option {
@@ -50,10 +29,7 @@
 }
 
 .mainContent {
-  display: flex;
-  gap: var(--spacing-md);
-  flex: 1;
-  min-height: 0;
+  composes: mainContent from '../styles/shared.module.css';
 }
 
 .sidebar {
@@ -72,12 +48,11 @@
 }
 
 .footer {
+  composes: glassSurface from '../styles/shared.module.css';
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   font-size: 12px;
   color: var(--text-muted);
@@ -108,18 +83,7 @@
 }
 
 .loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - 60px);
-  gap: var(--spacing-md);
-  color: var(--text-muted);
-}
-
-.loading i {
-  font-size: 32px;
-  color: var(--accent-primary);
+  composes: loading from '../styles/shared.module.css';
 }
 
 /* Responsive */

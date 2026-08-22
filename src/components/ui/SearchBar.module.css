@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .searchContainer {
   position: relative;
   display: flex;
@@ -14,24 +16,15 @@
 }
 
 .searchInput {
+  composes: formControl from '../../styles/shared.module.css';
   width: 100%;
   padding: 12px 40px 12px 44px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  color: var(--text-primary);
   font-size: 14px;
-  transition: all var(--transition-fast);
-}
-
-.searchInput::placeholder {
-  color: var(--text-muted);
 }
 
 .searchInput:focus {
-  outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+  box-shadow: 0 0 0 3px var(--accent-tint-15);
 }
 
 .clearButton {

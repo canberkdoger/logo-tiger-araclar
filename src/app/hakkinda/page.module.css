@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
   padding: var(--spacing-lg);
   max-width: 900px;
@@ -37,12 +39,11 @@
 }
 
 .badge {
+  composes: glassSurface from '../../styles/shared.module.css';
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   font-size: 13px;
   color: var(--text-secondary);
@@ -67,10 +68,8 @@
 }
 
 .featureCard {
+  composes: glassPanel from '../../styles/shared.module.css';
   padding: var(--spacing-lg);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
   text-align: center;
   transition: all var(--transition-normal);
 }
@@ -101,9 +100,7 @@
 
 /* Placeholder */
 .placeholder {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  composes: glassPanel from '../../styles/shared.module.css';
   padding: var(--spacing-lg);
 }
 
@@ -161,11 +158,9 @@
 
 /* Contribute */
 .contribute {
+  composes: glassPanel from '../../styles/shared.module.css';
   text-align: center;
   padding: var(--spacing-lg);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
 }
 
 .contribute h2 {
@@ -229,13 +224,11 @@
 }
 
 .developerCard {
+  composes: glassPanel from '../../styles/shared.module.css';
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: var(--spacing-lg);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
 }
 
 .developerInfo h3 {

@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
   display: flex;
   flex-direction: column;
@@ -29,21 +31,10 @@
 }
 
 .addButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: var(--accent-primary);
-  color: white;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
+  composes: addIconButton from '../../styles/shared.module.css';
 }
 
 .addButton:hover {
-  background: var(--accent-hover);
   transform: scale(1.05);
 }
 
@@ -114,23 +105,8 @@
 }
 
 .removeButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  background: transparent;
-  color: var(--text-muted);
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
+  composes: removeButton from '../../styles/shared.module.css';
   margin-left: auto;
-  transition: all var(--transition-fast);
-}
-
-.removeButton:hover {
-  background: rgba(231, 76, 60, 0.15);
-  color: var(--accent-primary);
 }
 
 .joinCondition {
@@ -213,11 +189,7 @@
 }
 
 .pickerHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-md);
-  border-bottom: 1px solid var(--border-default);
+  composes: panelHeader from '../../styles/shared.module.css';
 }
 
 .pickerHeader h4 {
@@ -276,8 +248,8 @@
 }
 
 .pickerList {
+  composes: thinScrollbar from '../../styles/shared.module.css';
   flex: 1;
-  overflow-y: auto;
   padding: var(--spacing-sm);
 }
 
@@ -301,17 +273,12 @@
 }
 
 .tableOption {
+  composes: listButton from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
   padding: 10px 12px;
-  background: transparent;
-  border: none;
   border-radius: var(--radius-sm);
-  text-align: left;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .tableOption:hover {
@@ -319,11 +286,11 @@
 }
 
 .tableOption.suggested {
-  background: rgba(231, 76, 60, 0.05);
+  background: var(--accent-tint-05);
 }
 
 .tableOption.suggested:hover {
-  background: rgba(231, 76, 60, 0.1);
+  background: var(--accent-tint-10);
 }
 
 .tableOptionInfo {
@@ -350,19 +317,19 @@
   gap: 6px;
   margin-top: 4px;
   padding: 4px 8px;
-  background: rgba(52, 152, 219, 0.1);
+  background: var(--info-blue-tint-10);
   border-radius: var(--radius-sm);
   font-size: 10px;
 }
 
 .relationInfo i {
-  color: #3498db;
+  color: var(--info-blue);
   font-size: 9px;
 }
 
 .relationFields {
   font-family: var(--font-mono);
-  color: #3498db;
+  color: var(--info-blue);
   font-weight: 600;
 }
 
@@ -377,35 +344,14 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--accent-tint-15);
   color: var(--accent-primary);
   border-radius: 50%;
   font-size: 10px;
 }
 
 .noResults {
-  padding: 20px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-/* Scrollbar */
-.pickerList::-webkit-scrollbar {
-  width: 6px;
-}
-
-.pickerList::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.pickerList::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 3px;
-}
-
-.pickerList::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
+  composes: noResults from '../../styles/shared.module.css';
 }
 
 /* Responsive */

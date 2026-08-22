@@ -1,7 +1,7 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  composes: glassPanel from '../../styles/shared.module.css';
   padding: var(--spacing-lg);
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(10px);
