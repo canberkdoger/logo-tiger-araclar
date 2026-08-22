@@ -111,7 +111,7 @@ export default function MethodGuide({ methods = [], baseUrl }) {
             <div className={styles.tipContent}>
               <h4>OData Filtreleme</h4>
               <p>
-                <code>?$filter=CODE eq 'ABC'</code> seklinde OData sorgu parametreleri
+                <code>?$filter=CODE eq &apos;ABC&apos;</code> seklinde OData sorgu parametreleri
                 kullanarak filtreleme yapabilirsiniz.
               </p>
             </div>

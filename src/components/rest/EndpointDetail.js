@@ -205,9 +205,9 @@ export default function EndpointDetail({ endpoint, baseUrl, methods = [] }) {
           Notlar
         </h3>
         <ul className={styles.notes}>
-          <li>Tum isteklerde <code>Authorization: Bearer {'{token}'}</code> header'i gereklidir</li>
+          <li>Tum isteklerde <code>Authorization: Bearer {'{token}'}</code> header&apos;i gereklidir</li>
           <li>Liste sorgularinda sayfalama icin <code>?$top=100&$skip=0</code> parametreleri kullanilabilir</li>
-          <li>Filtreleme icin <code>?$filter=FIELD eq 'value'</code> kullanilabilir</li>
+          <li>Filtreleme icin <code>?$filter=FIELD eq &apos;value&apos;</code> kullanilabilir</li>
           <li>Siralama icin <code>?$orderby=FIELD desc</code> kullanilabilir</li>
         </ul>
       </section>
