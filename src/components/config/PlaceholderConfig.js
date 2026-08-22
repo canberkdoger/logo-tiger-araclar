@@ -1,56 +1,54 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { loadSettings, saveSettings, formatFirmNo, formatPeriodNo, padFirmNo, padPeriodNo } from '@/lib/placeholder-resolver';
+import { useState, useCallback } from 'react';
+import { saveSettings, formatFirmNo, formatPeriodNo, padFirmNo, padPeriodNo } from '@/lib/placeholder-resolver';
+import { useSettings } from '@/hooks/useSettings';
 import styles from './PlaceholderConfig.module.css';
 
 /**
- * Firma ve Donem numarasi ayarlari componenti
+ * Firma ve Donem numarasi ayarlari componenti.
+ * Kayitli deger useSettings() ile gelir; kullanici yazarken gecici "taslak"
+ * tutulur, blur'da tamamlanip kaydedilir.
  * @param {Object} props
- * @param {Function} props.onChange - Ayarlar degistiginde callback
+ * @param {Function} [props.onChange] - Ayarlar kaydedildiginde callback
  */
 export default function PlaceholderConfig({ onChange }) {
-  const [firmNo, setFirmNo] = useState('001');
-  const [periodNo, setPeriodNo] = useState('01');
+  const settings = useSettings();
+  const [firmDraft, setFirmDraft] = useState(null);
+  const [periodDraft, setPeriodDraft] = useState(null);
 
-  // Ayarlari yukle
-  useEffect(() => {
-    const settings = loadSettings();
-    setFirmNo(settings.firmNo || '001');
-    setPeriodNo(settings.periodNo || '01');
-  }, []);
+  const firmNo = firmDraft ?? settings.firmNo;
+  const periodNo = periodDraft ?? settings.periodNo;
 
-  // Firma numarasi degisikliklerini isle
+  /**
+   * Yeni ayarlari kaydeder ve taslaklari temizler
+   * @param {{firmNo: string, periodNo: string}} newSettings
+   */
+  const commit = useCallback(
+    (newSettings) => {
+      saveSettings(newSettings);
+      setFirmDraft(null);
+      setPeriodDraft(null);
+      if (onChange) onChange(newSettings);
+    },
+    [onChange]
+  );
+
   const handleFirmNoChange = useCallback((e) => {
-    const value = e.target.value;
-    const formatted = formatFirmNo(value);
-    setFirmNo(formatted);
+    setFirmDraft(formatFirmNo(e.target.value));
   }, []);
 
-  // Firma numarasi blur oldugunda kaydet
   const handleFirmNoBlur = useCallback(() => {
-    const padded = padFirmNo(firmNo);
-    setFirmNo(padded);
-    const newSettings = { firmNo: padded, periodNo };
-    saveSettings(newSettings);
-    if (onChange) onChange(newSettings);
-  }, [firmNo, periodNo, onChange]);
+    commit({ firmNo: padFirmNo(firmNo), periodNo });
+  }, [commit, firmNo, periodNo]);
 
-  // Donem numarasi degisikliklerini isle
   const handlePeriodNoChange = useCallback((e) => {
-    const value = e.target.value;
-    const formatted = formatPeriodNo(value);
-    setPeriodNo(formatted);
+    setPeriodDraft(formatPeriodNo(e.target.value));
   }, []);
 
-  // Donem numarasi blur oldugunda kaydet
   const handlePeriodNoBlur = useCallback(() => {
-    const padded = padPeriodNo(periodNo);
-    setPeriodNo(padded);
-    const newSettings = { firmNo, periodNo: padded };
-    saveSettings(newSettings);
-    if (onChange) onChange(newSettings);
-  }, [firmNo, periodNo, onChange]);
+    commit({ firmNo, periodNo: padPeriodNo(periodNo) });
+  }, [commit, firmNo, periodNo]);
 
   return (
     <div className={styles.container}>

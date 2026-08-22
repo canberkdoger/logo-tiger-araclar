@@ -1,21 +1,12 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
-  display: flex;
-  flex-direction: column;
+  composes: pageContainer from '../../styles/shared.module.css';
   height: calc(100vh - 60px);
-  padding: var(--spacing-md);
-  gap: var(--spacing-md);
 }
 
 .topBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-md);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
+  composes: topBar from '../../styles/shared.module.css';
 }
 
 .pageTitle {
@@ -33,43 +24,34 @@
 }
 
 .mainContent {
-  display: flex;
-  gap: var(--spacing-md);
-  flex: 1;
-  min-height: 0;
+  composes: mainContent from '../../styles/shared.module.css';
 }
 
 .sidebar {
+  composes: thinScrollbar from '../../styles/shared.module.css';
   width: 320px;
   min-width: 280px;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  overflow-y: auto;
   padding-right: var(--spacing-sm);
 }
 
 .categoryGroup {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  composes: glassPanel from '../../styles/shared.module.css';
 }
 
 .categoryHeader {
+  composes: listButton from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
   padding: 14px 16px;
   background: var(--bg-secondary);
-  border: none;
   border-radius: var(--radius-lg);
   color: var(--text-secondary);
   font-size: 14px;
   font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .categoryHeader:hover {
@@ -102,24 +84,19 @@
 }
 
 .queryList {
+  composes: thinScrollbar from '../../styles/shared.module.css';
   border-top: 1px solid var(--border-default);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   max-height: 300px;
-  overflow-y: auto;
 }
 
 .queryItem {
+  composes: listButton from '../../styles/shared.module.css';
   display: flex;
   flex-direction: column;
   gap: 2px;
-  width: 100%;
   padding: 12px 16px;
-  background: transparent;
-  border: none;
   border-bottom: 1px solid var(--border-default);
-  text-align: left;
-  cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .queryItem:last-child {
@@ -131,7 +108,7 @@
 }
 
 .queryItem.selected {
-  background: rgba(231, 76, 60, 0.1);
+  background: var(--accent-tint-10);
   border-left: 2px solid var(--accent-primary);
 }
 
@@ -159,9 +136,7 @@
 }
 
 .queryHeader {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  composes: glassPanel from '../../styles/shared.module.css';
   padding: var(--spacing-lg);
 }
 
@@ -188,34 +163,11 @@
 }
 
 .copiedToast {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  background: var(--accent-secondary);
-  border-radius: var(--radius-md);
-  color: white;
-  font-size: 14px;
-  font-weight: 500;
-  animation: fadeInOut 2s ease;
-  z-index: 10;
-}
-
-@keyframes fadeInOut {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
-  15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  composes: copiedToast from '../../styles/shared.module.css';
 }
 
 .placeholderInfo {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  composes: glassPanel from '../../styles/shared.module.css';
   padding: var(--spacing-md);
 }
 
@@ -261,55 +213,8 @@
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  composes: emptyStateLg glassPanel from '../../styles/shared.module.css';
   height: 100%;
-  padding: var(--spacing-xl);
-  text-align: center;
-  color: var(--text-muted);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-}
-
-.empty i {
-  font-size: 64px;
-  margin-bottom: var(--spacing-lg);
-  opacity: 0.2;
-}
-
-.empty h3 {
-  margin: 0 0 var(--spacing-sm);
-  color: var(--text-secondary);
-}
-
-.empty p {
-  margin: 0;
-  font-size: 14px;
-}
-
-/* Scrollbar */
-.sidebar::-webkit-scrollbar,
-.queryList::-webkit-scrollbar {
-  width: 6px;
-}
-
-.sidebar::-webkit-scrollbar-track,
-.queryList::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.sidebar::-webkit-scrollbar-thumb,
-.queryList::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 3px;
-}
-
-.sidebar::-webkit-scrollbar-thumb:hover,
-.queryList::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
 }
 
 @media (max-width: 1024px) {

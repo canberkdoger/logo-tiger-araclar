@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
-import { getCategories, loadAllTables } from '@/lib/schema-loader';
+import { useState, useEffect, useMemo, useRef, useDeferredValue } from 'react';
+import { getCategories, getAllTables } from '@/lib/schema-loader';
 import { filterByCategory } from '@/lib/search-engine';
-import { loadSettings, saveSettings } from '@/lib/placeholder-resolver';
+import { useSettings } from '@/hooks/useSettings';
 import PlaceholderConfig from '@/components/config/PlaceholderConfig';
 import QueryBuilder from '@/components/query/QueryBuilder';
 import styles from './page.module.css';
@@ -12,41 +12,18 @@ import styles from './page.module.css';
  * Sorgu Olusturucu Sayfasi
  */
 export default function SorguOlusturucuPage() {
-  const [tables, setTables] = useState([]);
-  const [categories, setCategories] = useState([]);
+  // Tablo ve kategoriler build'de sabitlenir; senkron okunur, spinner gerekmez
+  const [tables] = useState(getAllTables);
+  const [categories] = useState(getCategories);
   const [selectedTable, setSelectedTable] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [settings, setSettings] = useState({ firmNo: '001', periodNo: '01' });
-  const [loading, setLoading] = useState(true);
+  const settings = useSettings();
 
   // Autocomplete state'leri
   const [tableSearchText, setTableSearchText] = useState('');
   const [showTableDropdown, setShowTableDropdown] = useState(false);
   const tableAutocompleteRef = useRef(null);
-
-  // Verileri yukle
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        const [loadedTables, loadedCategories, loadedSettings] = await Promise.all([
-          loadAllTables(),
-          Promise.resolve(getCategories()),
-          Promise.resolve(loadSettings())
-        ]);
-
-        setTables(loadedTables);
-        setCategories(loadedCategories);
-        setSettings(loadedSettings);
-      } catch (error) {
-        console.error('Veri yuklenirken hata:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
-  }, []);
+  const deferredSearchText = useDeferredValue(tableSearchText);
 
   // Autocomplete disina tiklandiginda kapat
   useEffect(() => {
@@ -75,8 +52,8 @@ export default function SorguOlusturucuPage() {
   const autocompleteFilteredTables = useMemo(() => {
     let result = filteredTables;
 
-    if (tableSearchText.trim()) {
-      const searchLower = tableSearchText.toLowerCase();
+    if (deferredSearchText.trim()) {
+      const searchLower = deferredSearchText.toLowerCase();
       result = result.filter(t =>
         t.tableName.toLowerCase().includes(searchLower) ||
         t.displayName.toLowerCase().includes(searchLower)
@@ -84,7 +61,7 @@ export default function SorguOlusturucuPage() {
     }
 
     return result.slice(0, 20); // Max 20 sonuc goster
-  }, [filteredTables, tableSearchText]);
+  }, [filteredTables, deferredSearchText]);
 
   // Tablo secildiginde
   const handleTableSelect = (table) => {
@@ -102,21 +79,6 @@ export default function SorguOlusturucuPage() {
       setSelectedTable(null);
     }
   };
-
-  // Ayarlar degistiginde
-  const handleSettingsChange = (newSettings) => {
-    setSettings(newSettings);
-    saveSettings(newSettings);
-  };
-
-  if (loading) {
-    return (
-      <div className={styles.loading}>
-        <i className="fas fa-spinner fa-spin"></i>
-        <span>Yukleniyor...</span>
-      </div>
-    );
-  }
 
   return (
     <div className={styles.container}>
@@ -179,12 +141,13 @@ export default function SorguOlusturucuPage() {
           </div>
         </div>
 
-        <PlaceholderConfig onChange={handleSettingsChange} />
+        <PlaceholderConfig />
       </div>
 
       {/* Query Builder */}
       <div className={styles.builderContainer}>
         <QueryBuilder
+          key={selectedTable?.tableName ?? 'none'}
           table={selectedTable}
           allTables={tables}
           settings={settings}

@@ -1,3 +1,5 @@
+/* Ortak temel siniflar: ../../styles/shared.module.css (composes) */
+
 .container {
   display: flex;
   flex-direction: column;
@@ -42,13 +44,11 @@
 }
 
 .docsLink {
+  composes: restCardSm from '../../styles/shared.module.css';
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
   color: var(--accent-primary);
   text-decoration: none;
   font-size: 0.875rem;
@@ -111,10 +111,8 @@
 }
 
 .categorySelect {
+  composes: restCardSm from '../../styles/shared.module.css';
   padding: 0.625rem 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
   color: var(--text-secondary);
   font-size: 0.875rem;
   cursor: pointer;
@@ -141,11 +139,9 @@
 
 /* Sidebar */
 .sidebar {
+  composes: restCardSm from '../../styles/shared.module.css';
   display: flex;
   flex-direction: column;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -159,9 +155,7 @@
 
 /* Detail */
 .detail {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
+  composes: restCardSm from '../../styles/shared.module.css';
   overflow: auto;
 }
 

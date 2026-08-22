@@ -3,6 +3,11 @@ import styles from './page.module.css';
 /**
  * Hakkinda Sayfasi
  */
+export const metadata = {
+  title: 'Hakkinda | Logo Tiger 3 Araclari',
+  description: 'Logo Tiger 3 Araclari projesi hakkinda: amac, veri kaynagi, kullanim ve iletisim bilgileri.',
+};
+
 export default function HakkindaPage() {
   return (
     <div className={styles.container}>
@@ -69,7 +74,7 @@ export default function HakkindaPage() {
               <i className="fas fa-cloud"></i>
               <h3>REST API Rehberi</h3>
               <p>
-                Logo REST API endpoint'lerini keşfedin, HTTP metodlarını
+                Logo REST API endpoint&apos;lerini keşfedin, HTTP metodlarını
                 öğrenin ve token tabanlı kimlik doğrulamayı uygulayın.
               </p>
             </div>
