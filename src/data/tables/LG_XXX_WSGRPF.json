@@ -4,16 +4,18 @@
   "description": "Is istasyonu grup tanimlarinin tutuldugu tablo",
   "category": "Uretim",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 5,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_EMUHACC",
+      "table": "LG_XXX_EMUHACC",
       "field": "ACCOUNTREF",
       "description": "Muhasebe hesabi referansi"
     },
     {
-      "tableName": "LG_XXX_EMCENTER",
+      "table": "LG_XXX_EMCENTER",
       "field": "CENTERREF",
       "description": "Masraf merkezi referansi"
     }
@@ -22,35 +24,71 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "CODE", "length": "25 bytes", "type": "VarChar"}
+        {
+          "name": "CODE",
+          "length": "25 bytes",
+          "type": "VarChar"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "NAME", "length": "51 bytes", "type": "VarChar"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "NAME",
+          "length": "51 bytes",
+          "type": "VarChar"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     },
     {
       "no": 4,
       "fields": [
-        {"name": "ACTIVE", "length": "2 bytes", "type": "Integer"},
-        {"name": "CODE", "length": "25 bytes", "type": "VarChar"}
+        {
+          "name": "ACTIVE",
+          "length": "2 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "CODE",
+          "length": "25 bytes",
+          "type": "VarChar"
+        }
       ]
     },
     {
       "no": 5,
       "fields": [
-        {"name": "ACTIVE", "length": "2 bytes", "type": "Integer"},
-        {"name": "NAME", "length": "51 bytes", "type": "VarChar"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "ACTIVE",
+          "length": "2 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "NAME",
+          "length": "51 bytes",
+          "type": "VarChar"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     }
   ],
@@ -90,8 +128,14 @@
       "type": "SmallInt",
       "description": "Onay durumu",
       "values": [
-        {"value": 0, "description": "Onayli"},
-        {"value": 1, "description": "Onaysiz"}
+        {
+          "value": 0,
+          "description": "Onayli"
+        },
+        {
+          "value": 1,
+          "description": "Onaysiz"
+        }
       ]
     },
     {
@@ -126,8 +170,14 @@
       "type": "SmallInt",
       "description": "Kullanim durumu",
       "values": [
-        {"value": 0, "description": "Kullanimda"},
-        {"value": 1, "description": "Kullanim disi"}
+        {
+          "value": 0,
+          "description": "Kullanimda"
+        },
+        {
+          "value": 1,
+          "description": "Kullanim disi"
+        }
       ]
     },
     {
@@ -185,8 +235,14 @@
       "type": "SmallInt",
       "description": "Detay aciklama var",
       "values": [
-        {"value": 0, "description": "Hayir"},
-        {"value": 1, "description": "Evet"}
+        {
+          "value": 0,
+          "description": "Hayir"
+        },
+        {
+          "value": 1,
+          "description": "Evet"
+        }
       ]
     }
   ],

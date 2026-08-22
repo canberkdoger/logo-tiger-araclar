@@ -4,11 +4,13 @@
   "description": "Operasyon kartlarina ait arac gereksinimlerinin tutuldugu tablo",
   "category": "Uretim",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 3,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_UNITSETL",
+      "table": "LG_XXX_UNITSETL",
       "field": "UOMREF",
       "description": "Birim referansi"
     }
@@ -17,21 +19,42 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "OPREQREF", "length": "4 bytes", "type": "int"},
-        {"name": "LINENO_", "length": "4 bytes", "type": "int"}
+        {
+          "name": "OPREQREF",
+          "length": "4 bytes",
+          "type": "int"
+        },
+        {
+          "name": "LINENO_",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "OPREQREF", "length": "4 bytes", "type": "int"},
-        {"name": "TOOLREF", "length": "4 bytes", "type": "int"}
+        {
+          "name": "OPREQREF",
+          "length": "4 bytes",
+          "type": "int"
+        },
+        {
+          "name": "TOOLREF",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     }
   ],

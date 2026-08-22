@@ -16,7 +16,11 @@ GET /api/schema/tables - Tum tablolarin listesi
 GET /api/schema/tables/[tableName] - Belirli bir tablonun detaylari
 GET /api/schema/categories - Tablo kategorileri
 GET /api/schema/search?q=ARAMA_TERIMI - Tablo ve alan arama
+    Parametreler: q (zorunlu, 2-100 karakter), type (tables|fields|all, varsayilan all), limit (1-500, varsayilan 50)
 GET /api/schema/relationships?table=TABLO_ADI - Tablo iliskileri ve JOIN onerileri
+    Parametreler: table (opsiyonel), depth (1-3, varsayilan 1)
+Gecersiz parametrelerde HTTP 400 ve {"success": false, "error": "..."} doner.
+Basarili yanitlar 24 saat cache'lenir (Cache-Control).
 
 ## ONEMLI: Tablo Isimleri ve Placeholder'lar
 

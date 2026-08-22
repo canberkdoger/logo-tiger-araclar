@@ -4,16 +4,18 @@
   "description": "Hizmet kartlarina ait birim tanimlarinin tutuldugu tablo",
   "category": "Hizmet",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 4,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_SRVCRD",
+      "table": "LG_XXX_SRVCRD",
       "field": "SRVREF",
       "description": "Hizmet karti referansi"
     },
     {
-      "tableName": "LG_XXX_UNITSETL",
+      "table": "LG_XXX_UNITSETL",
       "field": "UNITLINEREF",
       "description": "Birim referansi"
     }
@@ -22,29 +24,62 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "SRVREF", "length": "4 bytes", "type": "Int"},
-        {"name": "LINENR", "length": "5 bytes", "type": "SmallInt"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "int"}
+        {
+          "name": "SRVREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "LINENR",
+          "length": "5 bytes",
+          "type": "SmallInt"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "SRVREF", "length": "4 bytes", "type": "Int"},
-        {"name": "UNITLINEREF", "length": "4 bytes", "type": "Int"}
+        {
+          "name": "SRVREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "UNITLINEREF",
+          "length": "4 bytes",
+          "type": "Int"
+        }
       ]
     },
     {
       "no": 4,
       "fields": [
-        {"name": "UNITLINEREF", "length": "4 bytes", "type": "Int"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "int"}
+        {
+          "name": "UNITLINEREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     }
   ],

@@ -4,16 +4,18 @@
   "description": "Is istasyonu ozellik degerlerinin atandigi tablo",
   "category": "Uretim",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 3,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_WORKSTAT",
+      "table": "LG_XXX_WORKSTAT",
       "field": "WSATTRIBASGNREF",
       "description": "Is istasyonu referansi"
     },
     {
-      "tableName": "LG_XXX_WORKSTAT",
+      "table": "LG_XXX_WORKSTAT",
       "field": "WSATTRIBVALREF",
       "description": "Is istasyonu referansi"
     }
@@ -22,23 +24,51 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "WSATTRIBVALREF", "length": "4 bytes", "type": "Integer"},
-        {"name": "WSATTRIBASGNREF", "length": "4 bytes", "type": "Integer"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "WSATTRIBVALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "WSATTRIBASGNREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "WSATTRIBASGNREF", "length": "4 bytes", "type": "Integer"},
-        {"name": "WSATTRIBVALREF", "length": "4 bytes", "type": "Integer"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "WSATTRIBASGNREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "WSATTRIBVALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     }
   ],

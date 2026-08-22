@@ -4,16 +4,18 @@
   "description": "Birimler arasi cevrim bilgilerinin tutuldugu tablo",
   "category": "Birim Yonetimi",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 2,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_UNITSETL",
+      "table": "LG_XXX_UNITSETL",
       "field": "PARENTUSREF",
       "description": "Ana birim referansi"
     },
     {
-      "tableName": "LG_XXX_UNITSETL",
+      "table": "LG_XXX_UNITSETL",
       "field": "CHILDUSREF",
       "description": "Alt birim referansi"
     }
@@ -22,14 +24,27 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "PARENTUSREF", "length": "4 bytes", "type": "int"},
-        {"name": "CHILDUSREF", "length": "4 bytes", "type": "int"}
+        {
+          "name": "PARENTUSREF",
+          "length": "4 bytes",
+          "type": "int"
+        },
+        {
+          "name": "CHILDUSREF",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     }
   ],

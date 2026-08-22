@@ -4,16 +4,18 @@
   "description": "Malzeme kartlarina atanan tedarikci ve musteri bilgilerinin tutuldugu tablo",
   "category": "Tedarik Zinciri",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 4,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_ITEMS",
+      "table": "LG_XXX_ITEMS",
       "field": "ITEMREF",
       "description": "Malzeme karti referansi"
     },
     {
-      "tableName": "LG_XXX_CLCARD",
+      "table": "LG_XXX_CLCARD",
       "field": "CLIENTREF",
       "description": "Cari hesap referansi"
     }
@@ -22,33 +24,85 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "ITEMREF", "length": "4 bytes", "type": "Int"},
-        {"name": "LINENR", "length": "5 bytes", "type": "SmallInt"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "ITEMREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "LINENR",
+          "length": "5 bytes",
+          "type": "SmallInt"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "ITEMREF", "length": "4 bytes", "type": "Int"},
-        {"name": "CLIENTREF", "length": "4 bytes", "type": "Int"},
-        {"name": "CLCARDTYPE", "length": "5 bytes", "type": "SmallInt"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "ITEMREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "CLIENTREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "CLCARDTYPE",
+          "length": "5 bytes",
+          "type": "SmallInt"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 4,
       "fields": [
-        {"name": "CLIENTREF", "length": "4 bytes", "type": "Int"},
-        {"name": "SUPPLYTYPE", "length": "5 bytes", "type": "SmallInt"},
-        {"name": "ITEMREF", "length": "4 bytes", "type": "Int"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "CLIENTREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "SUPPLYTYPE",
+          "length": "5 bytes",
+          "type": "SmallInt"
+        },
+        {
+          "name": "ITEMREF",
+          "length": "4 bytes",
+          "type": "Int"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     }
   ],
@@ -69,8 +123,14 @@
       "type": "SmallInt",
       "description": "Turu",
       "values": [
-        {"value": 1, "description": "Musteri"},
-        {"value": 2, "description": "Tedarikci"}
+        {
+          "value": 1,
+          "description": "Musteri"
+        },
+        {
+          "value": 2,
+          "description": "Tedarikci"
+        }
       ]
     },
     {
@@ -94,9 +154,18 @@
       "type": "SmallInt",
       "description": "Cari Hesap Turu",
       "values": [
-        {"value": 0, "description": "Alici"},
-        {"value": 1, "description": "Satici"},
-        {"value": 2, "description": "Alici+Satici"}
+        {
+          "value": 0,
+          "description": "Alici"
+        },
+        {
+          "value": 1,
+          "description": "Satici"
+        },
+        {
+          "value": 2,
+          "description": "Alici+Satici"
+        }
       ]
     },
     {
@@ -104,9 +173,18 @@
       "type": "SmallInt",
       "description": "K.K. islemi Yapilmadiginda",
       "values": [
-        {"value": 0, "description": "Isleme Devam Edilecek"},
-        {"value": 1, "description": "Kullanici Uyarilacak"},
-        {"value": 2, "description": "Islem Durdurulacak"}
+        {
+          "value": 0,
+          "description": "Isleme Devam Edilecek"
+        },
+        {
+          "value": 1,
+          "description": "Kullanici Uyarilacak"
+        },
+        {
+          "value": 2,
+          "description": "Islem Durdurulacak"
+        }
       ]
     },
     {
@@ -134,8 +212,14 @@
       "type": "SmallInt",
       "description": "Ozellestirilmis",
       "values": [
-        {"value": 0, "description": "Hayir"},
-        {"value": 1, "description": "Evet"}
+        {
+          "value": 0,
+          "description": "Hayir"
+        },
+        {
+          "value": 1,
+          "description": "Evet"
+        }
       ]
     },
     {

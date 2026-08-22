@@ -1,31 +1,24 @@
-import { NextResponse } from 'next/server';
-import { loadAllTables } from '@/lib/schema-loader';
+import { getAllTables } from '@/lib/schema-loader';
+import { jsonOk, handleRouteError, parseIntParam, parseEnumParam, parseTextParam } from '@/lib/api-response';
 
 /**
  * GET /api/schema/search
  * Tablolar ve alanlar icerisinde arama yapar
  *
  * Query Parameters:
- * - q: Arama terimi (zorunlu)
+ * - q: Arama terimi (zorunlu, 2-100 karakter)
  * - type: Arama tipi - 'tables', 'fields', 'all' (varsayilan: 'all')
- * - limit: Maksimum sonuc sayisi (varsayilan: 50)
+ * - limit: Maksimum sonuc sayisi (varsayilan: 50, max: 500)
  */
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const query = searchParams.get('q');
-    const type = searchParams.get('type') || 'all';
-    const limit = parseInt(searchParams.get('limit') || '50', 10);
+    const query = parseTextParam(searchParams.get('q'), { name: 'q', minLength: 2, maxLength: 100 });
+    const type = parseEnumParam(searchParams.get('type'), { name: 'type', allowed: ['tables', 'fields', 'all'], fallback: 'all' });
+    const limit = parseIntParam(searchParams.get('limit'), { name: 'limit', min: 1, max: 500, fallback: 50 });
 
-    if (!query || query.trim().length < 2) {
-      return NextResponse.json({
-        success: false,
-        error: 'Arama terimi en az 2 karakter olmali. Kullanim: ?q=arama_terimi'
-      }, { status: 400 });
-    }
-
-    const tables = await loadAllTables();
-    const searchLower = query.toLowerCase().trim();
+    const tables = getAllTables();
+    const searchLower = query.toLowerCase();
     const results = {
       tables: [],
       fields: []
@@ -79,8 +72,7 @@ export async function GET(request) {
       results.fields = results.fields.slice(0, limit);
     }
 
-    return NextResponse.json({
-      success: true,
+    return jsonOk({
       query,
       type,
       results: {
@@ -97,10 +89,7 @@ export async function GET(request) {
     });
 
   } catch (error) {
-    return NextResponse.json({
-      success: false,
-      error: error.message
-    }, { status: 500 });
+    return handleRouteError(error);
   }
 }
 

@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
 import { getCategories } from '@/lib/schema-loader';
+import { jsonOk } from '@/lib/api-response';
 
 /**
  * GET /api/schema
@@ -196,5 +196,5 @@ export async function GET() {
     }
   };
 
-  return NextResponse.json(documentation);
+  return jsonOk(documentation);
 }

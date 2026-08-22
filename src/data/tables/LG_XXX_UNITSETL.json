@@ -4,11 +4,13 @@
   "description": "Birim seti detay satirlarinin tutuldugu tablo",
   "category": "Birim Yonetimi",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 4,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_UNITSETF",
+      "table": "LG_XXX_UNITSETF",
       "field": "UNITSETREF",
       "description": "Birim seti kaydi referansi"
     }
@@ -17,29 +19,63 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"},
-        {"name": "CODE", "length": "12 bytes", "type": "VarChar"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        },
+        {
+          "name": "CODE",
+          "length": "12 bytes",
+          "type": "VarChar"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "NAME", "length": "12 bytes", "type": "VarChar"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "int"}
+        {
+          "name": "NAME",
+          "length": "12 bytes",
+          "type": "VarChar"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     },
     {
       "no": 4,
       "fields": [
-        {"name": "UNITSETREF", "length": "4 bytes", "type": "int"},
-        {"name": "LINENR", "length": "5 bytes", "type": "SmallInt"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "int"}
+        {
+          "name": "UNITSETREF",
+          "length": "4 bytes",
+          "type": "int"
+        },
+        {
+          "name": "LINENR",
+          "length": "5 bytes",
+          "type": "SmallInt"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     }
   ],
@@ -75,8 +111,14 @@
       "type": "SmallInt",
       "description": "Ana birim",
       "values": [
-        {"value": 0, "description": "Hayir"},
-        {"value": 1, "description": "Evet"}
+        {
+          "value": 0,
+          "description": "Hayir"
+        },
+        {
+          "value": 1,
+          "description": "Evet"
+        }
       ]
     },
     {
@@ -160,8 +202,14 @@
       "type": "SmallInt",
       "description": "Bolunebilir",
       "values": [
-        {"value": 0, "description": "Hayir"},
-        {"value": 1, "description": "Evet"}
+        {
+          "value": 0,
+          "description": "Hayir"
+        },
+        {
+          "value": 1,
+          "description": "Evet"
+        }
       ]
     }
   ],

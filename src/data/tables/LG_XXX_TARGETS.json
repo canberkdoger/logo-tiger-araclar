@@ -4,11 +4,13 @@
   "description": "Satis elemanlari icin tanimlanan hedeflerin tutuldugu tablo",
   "category": "Satis",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 3,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_SLSMAN",
+      "table": "LG_XXX_SLSMAN",
       "field": "SALESMANREF",
       "description": "Satis elemani referansi"
     }
@@ -17,22 +19,47 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Auto Increment", "feature": "Modif"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Auto Increment",
+          "feature": "Modif"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "SALESMANREF", "length": "4 bytes", "type": "int"},
-        {"name": "CODE", "length": "12 bytes", "type": "VarChar"}
+        {
+          "name": "SALESMANREF",
+          "length": "4 bytes",
+          "type": "int"
+        },
+        {
+          "name": "CODE",
+          "length": "12 bytes",
+          "type": "VarChar"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "SALESMANREF", "length": "4 bytes", "type": "int"},
-        {"name": "DEFINITION_", "length": "12 bytes", "type": "VarChar"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "int"}
+        {
+          "name": "SALESMANREF",
+          "length": "4 bytes",
+          "type": "int"
+        },
+        {
+          "name": "DEFINITION_",
+          "length": "12 bytes",
+          "type": "VarChar"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "int"
+        }
       ]
     }
   ],

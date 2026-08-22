@@ -4,11 +4,13 @@
   "description": "Is istasyonu karakteristik kodlarina ait degerlerin tutuldugu tablo",
   "category": "Uretim",
   "type": "period-dependent",
-  "placeholders": ["XXX"],
+  "placeholders": [
+    "XXX"
+  ],
   "indexCount": 5,
   "relatedTables": [
     {
-      "tableName": "LG_XXX_CHARCODE",
+      "table": "LG_XXX_CHARCODE",
       "field": "CHARCODEREF",
       "description": "Ozellik kod referansi"
     }
@@ -17,35 +19,71 @@
     {
       "no": 1,
       "fields": [
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     },
     {
       "no": 2,
       "fields": [
-        {"name": "CHARCODEREF", "length": "25 bytes", "type": "VarChar"}
+        {
+          "name": "CHARCODEREF",
+          "length": "25 bytes",
+          "type": "VarChar"
+        }
       ]
     },
     {
       "no": 3,
       "fields": [
-        {"name": "VALNO", "length": "51 bytes", "type": "VarChar"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "VALNO",
+          "length": "51 bytes",
+          "type": "VarChar"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     },
     {
       "no": 4,
       "fields": [
-        {"name": "CHARCODEREF", "length": "4 bytes", "type": "Integer"},
-        {"name": "CODE", "length": "25 bytes", "type": "VarChar"}
+        {
+          "name": "CHARCODEREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "CODE",
+          "length": "25 bytes",
+          "type": "VarChar"
+        }
       ]
     },
     {
       "no": 5,
       "fields": [
-        {"name": "CHARCODEREF", "length": "4 bytes", "type": "Integer"},
-        {"name": "NAME", "length": "51 bytes", "type": "VarChar"},
-        {"name": "LOGICALREF", "length": "4 bytes", "type": "Integer"}
+        {
+          "name": "CHARCODEREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        },
+        {
+          "name": "NAME",
+          "length": "51 bytes",
+          "type": "VarChar"
+        },
+        {
+          "name": "LOGICALREF",
+          "length": "4 bytes",
+          "type": "Integer"
+        }
       ]
     }
   ],
