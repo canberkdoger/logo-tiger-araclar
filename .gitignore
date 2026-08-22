@@ -36,3 +36,6 @@ Thumbs.db
 
 # Misc
 *.log
+
+# Build sirasinda uretilir (scripts/build-tables.js)
+src/data/tables-bundle.json

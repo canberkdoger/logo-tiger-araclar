@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 
 /**
- * CORS Middleware
+ * CORS Proxy (Next.js 16: middleware -> proxy)
  * /api/schema/* endpoint'lerine disaridan erisim izni verir
  */
-export function middleware(request) {
+export function proxy(request) {
   // Sadece /api/schema ile baslayan isteklere uygula
   if (request.nextUrl.pathname.startsWith('/api/schema')) {
     // Preflight (OPTIONS) istegi icin

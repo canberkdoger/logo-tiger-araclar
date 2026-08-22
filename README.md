@@ -94,6 +94,19 @@ npm run build
 npm start
 ```
 
+## Test ve Lint
+
+```bash
+# Birim testleri (Node yerleşik test koşucusu, ek bağımlılık yok)
+npm test
+
+# ESLint
+npm run lint
+```
+
+Testler `tests/` altındadır ve `src/lib/` içindeki saf fonksiyonları (SQL üretimi,
+placeholder çözümleme, arama, JOIN önerisi, API parametre doğrulama) kapsar.
+
 ## Proje Yapısı
 
 ```
@@ -107,15 +120,43 @@ src/
 ├── components/
 │   ├── layout/            # Navbar, ThemeProvider
 │   ├── tables/            # Tablo bileşenleri
-│   ├── query/             # Sorgu oluşturucu bileşenleri
-│   ├── rest/              # REST API bileşenleri
+│   ├── query/             # Sorgu oluşturucu (QueryBuilder/, JoinBuilder/ alt modülleri)
+│   ├── rest/              # REST API bileşenleri (AuthGuide/ alt modülü)
+│   ├── config/            # Firma/dönem ayar kutusu
 │   └── ui/                # Genel UI bileşenleri
+├── hooks/
+│   └── useSettings.js     # localStorage ayarlarını React ile senkron tutar
+├── styles/
+│   └── shared.module.css  # Modüllerin `composes` ile paylaştığı ortak stiller
 ├── data/
-│   ├── schema.json        # Veritabanı şema tanımları
+│   ├── schema.json        # Veritabanı şema tanımları (kategoriler, placeholder'lar)
+│   ├── tables/            # Her tablo için ayrı JSON dosyası (557 adet)
+│   ├── tables-bundle.json # Build sırasında üretilir, git'e eklenmez
 │   └── rest-schema.json   # REST API endpoint tanımları
 └── lib/
-    ├── schema-loader.js   # Şema yükleme fonksiyonları
-    └── placeholder-resolver.js  # Placeholder dönüştürücü
+    ├── schema-loader.js        # Şema yükleme fonksiyonları
+    ├── placeholder-resolver.js # Placeholder dönüştürücü
+    ├── query-builder.js        # SQL üretimi
+    ├── join-suggester.js       # JOIN önerileri
+    ├── relationship-graph.js   # Tablo ilişki grafiği (API + UI ortak)
+    ├── table-analysis.js       # Tablo analizi (referans/enum/tarih alanları)
+    └── api-response.js         # API yanıt ve parametre doğrulama yardımcıları
+scripts/
+└── build-tables.js        # tables/*.json → tables-bundle.json birleştirici
+tests/                     # node:test birim testleri
+```
+
+### Tablo Verisi Nasıl Yüklenir?
+
+`src/data/tables/` altındaki 557 JSON dosyası, `npm run dev` ve `npm run build` öncesinde
+otomatik olarak tek bir `tables-bundle.json` dosyasında birleştirilir (`predev` / `prebuild`).
+Uygulama bu tek dosyayı yükler; böylece tarayıcı 557 ayrı istek yerine tek istek yapar.
+
+Bir tablo JSON'u eklediğinizde veya düzenlediğinizde çalışan dev sunucusunu yeniden başlatın
+ya da şu komutu çalıştırın:
+
+```bash
+npm run build:tables
 ```
 
 ## Placeholder Sistemi
@@ -136,7 +177,8 @@ Logo Tiger 3 veritabanında tablolar firma ve dönem numaralarına göre isimlen
 - **Framework:** Next.js 16 (App Router)
 - **UI:** React 19
 - **Styling:** CSS Modules
-- **Icons:** Font Awesome 6
+- **Icons:** Font Awesome 7 (npm paketi, self-host)
+- **Test:** Node.js yerleşik `node:test`
 
 ## Katkıda Bulunma
 
