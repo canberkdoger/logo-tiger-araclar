@@ -1,3 +1,4 @@
+import ProdexPromo from '@/components/promo/ProdexPromo';
 import styles from './page.module.css';
 
 /**
@@ -132,6 +133,16 @@ export default function HakkindaPage() {
               Hata Bildir
             </a>
           </div>
+        </section>
+
+        {/* ProdexMES */}
+        <section className={styles.prodex}>
+          <h2>Logo ile Entegre Üretim Yönetimi</h2>
+          <p className={styles.sectionIntro}>
+            Bu araçlar, Logo Tiger ile tam entegre çalışan ProdexMES platformunun geliştirilmesi
+            sırasında doğdu. Fabrikanızda Logo kullanıyorsanız sahayı da Logo&apos;ya bağlayabilirsiniz.
+          </p>
+          <ProdexPromo placement="about" />
         </section>
 
         {/* Gelistirici */}

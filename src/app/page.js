@@ -8,6 +8,7 @@ import SearchBar from '@/components/ui/SearchBar';
 import PlaceholderConfig from '@/components/config/PlaceholderConfig';
 import TableList from '@/components/tables/TableList';
 import TableDetail from '@/components/tables/TableDetail';
+import ProdexPromo from '@/components/promo/ProdexPromo';
 import styles from './page.module.css';
 
 /**
@@ -113,6 +114,8 @@ export default function HomePage() {
           <span>Logo Tiger 3 ERP</span>
         </div>
         <div className={styles.footerLinks}>
+          <ProdexPromo variant="inline" placement="footer" />
+          <span className={styles.separator}>|</span>
           <a
             href="https://github.com/canberkdoger/logo-tiger-araclar"
             target="_blank"

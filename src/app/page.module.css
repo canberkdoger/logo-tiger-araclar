@@ -69,6 +69,12 @@
   opacity: 0.3;
 }
 
+.footerLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
 .footerLinks a {
   display: inline-flex;
   align-items: center;

@@ -198,9 +198,19 @@
   word-break: break-all;
 }
 
+.emptyWrap {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
 .empty {
   composes: emptyStateLg from '../../styles/shared.module.css';
-  height: 100%;
+  height: auto;
+  padding: var(--spacing-sm) 0;
 }
 
 /* Responsive */

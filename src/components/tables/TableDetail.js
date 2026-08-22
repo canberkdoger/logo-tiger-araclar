@@ -5,6 +5,7 @@ import { resolveTableName } from '@/lib/placeholder-resolver';
 import FieldTable from './FieldTable';
 import IndexViewer from './IndexViewer';
 import RelationshipViewer from './RelationshipViewer';
+import ProdexPromo from '@/components/promo/ProdexPromo';
 import styles from './TableDetail.module.css';
 
 /**
@@ -26,10 +27,13 @@ export default function TableDetail({
 
   if (!table) {
     return (
-      <div className={styles.empty}>
-        <i className="fas fa-hand-pointer"></i>
-        <h3>Tablo Secin</h3>
-        <p>Detaylarini gormek icin sol panelden bir tablo secin</p>
+      <div className={styles.emptyWrap}>
+        <div className={styles.empty}>
+          <i className="fas fa-hand-pointer"></i>
+          <h3>Tablo Secin</h3>
+          <p>Detaylarini gormek icin sol panelden bir tablo secin</p>
+        </div>
+        <ProdexPromo placement="table-explorer" />
       </div>
     );
   }

@@ -6,7 +6,7 @@ import ThemeProvider from '@/components/layout/ThemeProvider';
 export const metadata = {
   title: 'Logo Tiger 3 Araçları',
   description: 'Logo Tiger 3 ERP veritabani sema dokumantasyonu. 557 tablo, alan aciklamalari, iliskiler ve JOIN onerileri. API: /api/schema',
-  keywords: ['Logo', 'Tiger 3', 'ERP', 'SQL', 'REST API', 'Veritabani', 'Query Builder', 'Schema', 'Database'],
+  keywords: ['Logo', 'Tiger 3', 'ERP', 'SQL', 'REST API', 'Veritabani', 'Query Builder', 'Schema', 'Database', 'MES', 'ProdexMES'],
   authors: [{ name: 'Canberk Doger' }],
   openGraph: {
     title: 'Logo Tiger 3 Araçları - Veritabani Sema Dokumantasyonu',

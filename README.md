@@ -159,6 +159,12 @@ ya da şu komutu çalıştırın:
 npm run build:tables
 ```
 
+## Logo ile Entegre MES: ProdexMES
+
+Bu araçlar, Logo Tiger ile tam entegre çalışan **[ProdexMES](https://prodexmes.com/)** üretim yönetim platformunun
+geliştirilmesi sırasında ortaya çıktı. ProdexMES; üretim, depo, kalite, bakım, planlama ve iş zekâsını tek
+platformda toplar; sahada girilen fişler, sevkiyatlar, iadeler, transferler ve sayımlar doğrudan Logo'ya işlenir.
+
 ## Placeholder Sistemi
 
 Logo Tiger 3 veritabanında tablolar firma ve dönem numaralarına göre isimlendirilir:
