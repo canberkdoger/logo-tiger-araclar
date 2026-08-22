@@ -19,11 +19,13 @@
 
   --border-color: #e5e5e5;
   --border-hover: #d4d4d4;
+  --border-default: var(--border-color); /* modullerde yaygin kullanilan takma ad */
 
   --accent-primary: var(--logo-red);
   --accent-secondary: var(--logo-red-dark);
   --accent-tertiary: var(--logo-red-light);
   --accent-highlight: #f56565;
+  --accent-hover: var(--logo-red-dark); /* vurgulu butonlarin hover zemini */
   --accent-blue: #3182ce;
   --accent-green: #38a169;
   --accent-orange: #dd6b20;
@@ -72,6 +74,12 @@
   --accent-tint-15: rgba(231, 76, 60, 0.15);
 
   /* Bilgi mavisi (iliski / index gosterimleri) */
+  /* ProdexMES tanitim karti (prodexmes.com marka mavisi) */
+  --prodex-blue: #2563eb;
+  --prodex-blue-dark: #1d4ed8;
+  --prodex-tint: rgba(37, 99, 235, 0.08);
+  --prodex-border: rgba(37, 99, 235, 0.25);
+
   --info-blue: #3498db;
   --info-blue-tint-10: rgba(52, 152, 219, 0.1);
   --info-blue-tint-15: rgba(52, 152, 219, 0.15);
@@ -94,6 +102,11 @@
   --border-hover: #525252;
 
   --accent-highlight: #fc8181;
+  --accent-hover: var(--logo-red-light);
+  --prodex-blue: #7fb2ff;
+  --prodex-blue-dark: #5d9bff;
+  --prodex-tint: rgba(127, 178, 255, 0.10);
+  --prodex-border: rgba(127, 178, 255, 0.30);
 
   /* SQL Syntax Renkleri - Karanlık */
   --sql-keyword: #fc8181;
